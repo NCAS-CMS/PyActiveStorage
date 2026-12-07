@@ -56,8 +56,10 @@ Same as above, only the file is stored on an HTTPS-facing server (NGINX-enabled)
         """Run a simple active storage instance test with https file."""
         test_file_uri = "https://esgf.ceda.ac.uk/thredds/fileServer/esg_cmip6/CMIP6/AerChemMIP/MOHC/UKESM1-0-LL/ssp370SST-lowNTCF/r1i1p1f2/Amon/cl/gn/latest/cl_Amon_UKESM1-0-LL_ssp370SST-lowNTCF_r1i1p1f2_gn_205001-209912.nc"
 
-        active = Active(test_file_uri, ncvar="cl")
-        active._version = 1
+        active_storage_url = "https://reductionist.jasmin.ac.uk/"
+
+        active = Active(test_file_uri, ncvar="cl", active_storage_url=active_storage_url)
+        active._version = 2
         result = active.min[0:3, 4:6, 7:9]
 
         return result  # numpy.array([0.6909787], dtype="float32")
