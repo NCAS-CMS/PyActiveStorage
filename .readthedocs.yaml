@@ -26,7 +26,7 @@ conda:
 
 # Build documentation in the doc directory with Sphinx
 sphinx:
-  configuration: docs_Dec2026/conf.py
+  configuration: docs/conf.py
   fail_on_warning: true
 
 # If using Sphinx, optionally build your docs in additional formats such as PDF
