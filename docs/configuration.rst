@@ -36,6 +36,7 @@ the format accepted by ``s3fs``:
     active = Active(
         "example-bucket/path/to/file.nc",
         ncvar="temperature",
+        interface_type="s3",
         storage_options=storage_options,
         active_storage_url="https://reductionist.example.org/",
     )
@@ -79,6 +80,7 @@ credentials as ``username`` and ``password`` in ``storage_options``:
     active = Active(
         "https://data.example.org/path/to/file.nc",
         ncvar="temperature",
+        interface_type="https",
         storage_options=storage_options,
         active_storage_url="https://reductionist.example.org/",
     )
