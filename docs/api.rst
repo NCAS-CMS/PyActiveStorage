@@ -108,7 +108,7 @@ external reduction tool, such as Reductionist, consult that tool's
 documentation to understand the error.
 
 Attributes whose names begin with an underscore are internal implementation
-details and are not part of the public API.
+details and are not part of the public API with exception to the ``_version``. 
 
 Internal attributes
 ===================

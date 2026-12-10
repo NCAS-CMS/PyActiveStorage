@@ -84,8 +84,7 @@ or another secure credential store.
 HTTPS
 =====
 
-For a publicly accessible HTTPS dataset, provide its full URL and the
-Reductionist service URL. No ``storage_options`` are needed:
+For a publicly accessible HTTPS dataset, provide its full URL and the ``interface_type`` is inferred automatically. Together with the Reductionist service URL, No ``storage_options`` are needed:
 
 .. code-block:: python
 
