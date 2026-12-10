@@ -159,6 +159,9 @@ def test_https_axis_2():
     assert result[0, 0, 143, 191] == f_2
 
 
+# TODO we will eventually settle on a permanent set of DKRZ tests
+# once they finish removing all the CMIP6 data slated for removal
+@pytest.mark.xfail(reason="DKRZ keeps removing CMIP6 data.")
 def test_https_axis_2_dkrz():
     """Test https with axis 2."""
     # set these as fixed floats
@@ -184,6 +187,9 @@ def test_https_axis_2_dkrz():
     assert result[0, 0, 95, 191] == f_2    
 
 
+# TODO we will eventually settle on a permanent set of DKRZ tests
+# once they finish removing all the CMIP6 data slated for removal
+@pytest.mark.xfail(reason="DKRZ keeps removing CMIP6 data.")
 def test_https_axis_22_dkrz():
     """
     Test https with axis 2.
