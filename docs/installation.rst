@@ -3,6 +3,10 @@
 Installation
 ************
 
+Requirements
+============
+
+PyActiveStorage requires Python 3.11 or newer. It is compatible only with ``numpy >= 2``.
 
 Installing PyActiveStorage
 ==========================

@@ -4,7 +4,7 @@
 Reductionist
 *************
 
-`Reductionist <https://github.com/stackhpc/reductionist-rs>`__ is a service
+`Reductionist <https://github.com/stackhpc/reductionist-rs>`_ is a service
 that performs supported data reductions close to storage. PyActiveStorage can
 send requests to a compatible Reductionist deployment.
 
@@ -37,7 +37,7 @@ For further deployment information, see the
 
 Legacy configuration of a Reductionist deployment
 ----------------------------------------------------------------------
-This section contains our legacy configuration, without using ansible. A few points on how to deploy `Reductionist <https://github.com/stackhpc/reductionist-rs>`__ on a Rocky9 cloud machine:
+This section contains our legacy configuration, without using ansible. A few points on how to deploy `Reductionist <https://github.com/stackhpc/reductionist-rs>`_ on a Rocky9 cloud machine:
 
 * 99% of the deployment documentation is found in `Reductionist's nice deployment instructions <https://stackhpc.github.io/reductionist-rs/deployment/>`_
 * there are a few caveats specific to a pristine Rocky9 (and other distros) deployment though:

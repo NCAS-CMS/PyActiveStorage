@@ -69,6 +69,18 @@ For a publicly readable bucket that does not require credentials, set
     )
     active._version = 2
 
+The credentials in ``storage_options`` are used to read dataset metadata.
+For Reductionist requests, the client also uses the supplied S3 key and
+secret as HTTP Basic authentication credentials. Only use credentials with a
+service you trust. Keep them out of source code and use environment variables
+or another secure credential store.
+
+.. warning::
+
+    The current Reductionist client disables TLS certificate verification
+    when no CA certificate is configured. For S3 requests it uses
+    ``S3_ACTIVE_STORAGE_CACERT`` from ``activestorage.config``.
+
 HTTPS
 =====
 
@@ -86,7 +98,7 @@ Reductionist service URL. No ``storage_options`` are needed:
     )
     active._version = 2
 
-For an HTTPS server that requires HTTP Basic authentication, pass the
+For data that is not publicly accessible, pass its HTTP Basic authentication
 credentials as ``username`` and ``password`` in ``storage_options``:
 
 .. code-block:: python
@@ -109,20 +121,19 @@ credentials as ``username`` and ``password`` in ``storage_options``:
     )
     active._version = 2
 
-The credentials in ``storage_options`` are used to read dataset metadata.
-For Reductionist requests, the client also uses the supplied S3 key and secret,
-or HTTPS username and password, as HTTP Basic authentication credentials for
-the Reductionist service. Only use credentials with a service you trust. Keep
-them out of source code and use environment variables or another secure
-credential store.
+These credentials are only needed when the data is not publicly accessible.
+The credentials in ``storage_options`` are used to read dataset metadata and
+are also passed as HTTP Basic authentication credentials to Reductionist.
+Only use credentials with a service you trust. Keep them out of source code
+and use environment variables or another secure credential store. Support
+for URLs behind credentials is planned for the near future.
 
 .. warning::
 
     The current Reductionist client disables TLS certificate verification
-    when no CA certificate is configured. For S3 requests it uses
-    ``S3_ACTIVE_STORAGE_CACERT`` from ``activestorage.config``; the current
-    HTTPS-data path does not pass a CA certificate to the Reductionist
-    session. Take this into account when deploying or using the service.
+    when no CA certificate is configured. The current HTTPS-data path does
+    not pass a CA certificate to the Reductionist session. Take this into
+    account when deploying or using the service.
 
 See :doc:`Running <running>` for examples of selecting data and requesting
 reductions.

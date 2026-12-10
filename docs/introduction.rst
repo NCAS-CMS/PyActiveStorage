@@ -3,7 +3,7 @@ Introduction
 
 Overview
 =====================
-PyActiveStorage is a Python client for working with NetCDF and HDF5 datasets stored in local files or remote S3-compatible and HTTPS storage. It lets users request supported reductions over selected data. For remote data, a compatible Reductionist service can perform reductions near the storage, so users may not need to download the complete dataset.
+PyActiveStorage is a Python client for working with netCDF and HDF5 datasets stored in local files or remote S3-compatible and HTTPS storage. It lets users request supported reductions over data selections. For remote data, a compatible Reductionist service can perform reductions near the storage, so users may not need to download the complete dataset.
 
 When datasets are large, storage is remote, or network bandwidth is limited, PyActiveStorage can be useful. By requesting data reduction instead of moving all the source data, a workflow can reduce data transfer. The benefit depends on the dataset, its chunking, the operation, and the storage and network setup. We anticipate this technology will be game-changing for remote access to data, particularly where there is insufficient local storage to make copies of data, or those with low-bandwidth networks, although anyone can benefit from minimising network contention and reducing the carbon cost of moving data.
 

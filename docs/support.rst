@@ -24,7 +24,7 @@ reductions and selecting an active-storage service URL:
 Replace the example URL with a service that can access your data. Consult the
 `cf-python configuration reference
 <https://ncas-cms.github.io/cf-python/function/cf.configuration.html>`_ for
-the available settings, and the cf-python documentation for supported
+the available settings, and the cf-python documentation the available settings, and the `cf-python documentation <https://ncas-cms.github.io/cf-python/analysis.html#active-storage-collapses>`_ for supported for supported 
 operations and data access.
 
 xconv2

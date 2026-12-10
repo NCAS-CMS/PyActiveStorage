@@ -12,7 +12,7 @@ Selections and reductions
 
 Selecting data without a reduction returns a NumPy masked array. Integer
 indices can drop dimensions from a selection. Reductions return masked arrays
-with reduced dimensions retained at size one:
+with reduced dimensions retained with size one:
 
 .. code-block:: python
 
@@ -23,7 +23,7 @@ with reduced dimensions retained at size one:
     minimum = active.min(axis=(1, 2))[0:10, :, :]
 
 For a three-dimensional variable, ``minimum`` has one value per selected
-element of the first axis, with the other two dimensions retained at size
+element of the first axis, with the other two dimensions retained with size
 one. Use slices rather than integer indices for reductions: indices that drop
 an axis are not supported for active reductions.
 
