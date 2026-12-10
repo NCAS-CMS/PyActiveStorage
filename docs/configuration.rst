@@ -46,6 +46,29 @@ Replace the example endpoint and object path with values for your S3-compatible
 store. ``active_storage_url`` must point to a reachable Reductionist service
 configured to access that store.
 
+For a publicly readable bucket that does not require credentials, set
+``anon`` to ``True`` instead of supplying ``key`` and ``secret``:
+
+.. code-block:: python
+
+    from activestorage.active import Active
+
+    storage_options = {
+        "anon": True,
+        "client_kwargs": {
+            "endpoint_url": "https://s3.example.org",
+        },
+    }
+
+    active = Active(
+        "example-public-bucket/path/to/file.nc",
+        ncvar="temperature",
+        interface_type="s3",
+        storage_options=storage_options,
+        active_storage_url="https://reductionist.example.org/",
+    )
+    active._version = 2
+
 HTTPS
 =====
 
