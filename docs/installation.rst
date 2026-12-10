@@ -3,35 +3,27 @@
 Installation
 ************
 
-Requirements
-============
 
-PyActiveStorage requires Python 3.11 or newer. It is compatible with
-``numpy >= 2``.
+Installing PyActiveStorage
+==========================
 
-Recommended Conda environment
-=============================
-
-The repository's ``environment.yml`` creates a complete environment with the
-runtime dependencies, test tools, and documentation tools. Install
-`Miniforge <https://conda-forge.org/download/>`_ or another Conda distribution,
-then obtain the repository and enter its root directory:
+Create and activate a Conda environment with Python 3.11 or newer. If needed,
+install `Miniforge <https://conda-forge.org/download/>`_ or another Conda
+distribution first:
 
 .. code-block:: console
 
-    git clone https://github.com/NCAS-CMS/PyActiveStorage.git
-    cd PyActiveStorage
-
-Create and activate the environment, then install the package:
-
-.. code-block:: console
-
-    conda env create -f environment.yml
+    conda create --name activestorage --channel conda-forge python=3.11
     conda activate activestorage
-    python -m pip install -e .
 
-The environment uses the ``conda-forge`` channel. Installing the project in
-editable mode makes its Python package available in the environment.
+Then install PyActiveStorage from PyPI with ``pip``:
+
+.. code-block:: console
+
+    python -m pip install PyActiveStorage
+
+This installs the package and its runtime dependencies into the Conda
+environment. For development setup, see :ref:`developer-installation` below.
 
 Dependencies
 ============
@@ -39,13 +31,10 @@ Dependencies
 Installing with ``pip`` installs the runtime dependencies automatically. The
 main dependencies include:
 
-* ``pyfive >= 1.2.0`` and ``numpy >= 2``
+* ``pyfive`` and ``numpy``
 * ``h5netcdf``, ``h5py`` and ``netcdf4`` for NetCDF/HDF5 support
-* ``fsspec`` and ``s3fs >= 2024.2.0`` for storage access
-* ``cbor2``, ``numcodecs >= 0.12``, ``requests`` and ``ujson``
-
-The Conda environment also includes the project's testing and documentation
-tools, including Pytest, Sphinx, and the Shibuya theme.
+* ``fsspec`` and ``s3fs`` for storage access
+* ``cbor2``, ``numcodecs``, ``requests`` and ``ujson``
 
 Supported Python versions
 =========================
@@ -55,6 +44,33 @@ through 3.15. The scheduled and main-branch CI configuration tests those
 versions on Linux and macOS; check the project's
 `test workflow <https://github.com/NCAS-CMS/PyActiveStorage/actions/workflows/run-tests.yml>`_
 for current results.
+
+.. _developer-installation:
+
+Developer installation
+======================
+
+To work on PyActiveStorage, install `Miniforge
+<https://conda-forge.org/download/>`_ or another Conda distribution, then
+clone the repository and enter its root directory:
+
+.. code-block:: console
+
+    git clone https://github.com/NCAS-CMS/PyActiveStorage.git
+    cd PyActiveStorage
+
+The repository's ``environment.yml`` creates an environment with the runtime
+dependencies, test tools, and documentation tools. Create and activate it,
+then install the project in editable mode:
+
+.. code-block:: console
+
+    conda env create -f environment.yml
+    conda activate activestorage
+    python -m pip install -e .
+
+The Conda environment uses the ``conda-forge`` channel. Editable mode makes
+changes in the working tree available without reinstalling the package.
 
 Running the tests
 =================
