@@ -31,3 +31,4 @@ dependencies:
   - autodocsumm
   - sphinx
   - sphinx_rtd_theme
+  - shibuya
