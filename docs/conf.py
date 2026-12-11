@@ -178,12 +178,14 @@ html_logo = "figures/PyActiveStorage-logo-complete.jpg"
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
-html_static_path: list = []
+html_static_path: list = ['_static']
+html_css_files = ['ncas-logo.css']
 
-# Add any extra paths that contain custom files (such as robots.txt or
-# .htaccess) here, relative to this directory. These files are copied
-# directly to the root of the documentation.
-# html_extra_path = []
+# Add custom sidebar logos to the built documentation.
+html_extra_path = [
+    'figures/NCAS_national_centre_logo_transparent.png',
+    'figures/NCAS_national_centre_logo_white.png',
+]
 
 # If not '', a 'Last updated on:' timestamp is inserted at every page bottom,
 # using the given strftime format.
@@ -193,8 +195,17 @@ html_static_path: list = []
 # typographically correct entities.
 # html_use_smartypants = True
 
-# Custom sidebar templates, maps document names to template names.
-# html_sidebars = {}
+# Preserve Shibuya's default right-sidebar content and append the NCAS logo.
+html_sidebars = {
+    '**': [
+        'sidebars/localtoc.html',
+        'sidebars/repo-stats.html',
+        'sidebars/edit-this-page.html',
+        'sidebars/carbon-ads.html',
+        'sidebars/ethical-ads.html',
+        'sidebars/ncas-logo.html',
+    ],
+}
 
 # Additional templates that should be rendered to pages, maps page names to
 # template names.
