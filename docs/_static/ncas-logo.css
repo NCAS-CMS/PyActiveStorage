@@ -1,0 +1,13 @@
+html.dark .ncas-sidebar-logo .ncas-logo-light {
+  display: none;
+}
+
+html:not(.dark) .ncas-sidebar-logo .ncas-logo-dark {
+  display: none;
+}
+
+.ncas-sidebar-caption {
+  font-size: 0.8rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
